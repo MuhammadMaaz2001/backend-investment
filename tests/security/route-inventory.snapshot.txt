@@ -1,0 +1,431 @@
+GET /account-closure                                                   investor,premium_investor
+POST /account-closure                                                  investor,premium_investor
+POST /account-closure/cancel                                           investor,premium_investor
+GET /admin/account-closures                                            admin,super_admin  [live-check]
+GET /admin/account-closures/:id                                        admin,super_admin  [live-check]
+POST /admin/account-closures/:id/approve                               admin,super_admin  [live-check]
+POST /admin/account-closures/:id/reject                                admin,super_admin  [live-check]
+POST /admin/accounts                                                   super_admin  [live-check]
+GET /admin/admins                                                      super_admin  [live-check]
+POST /admin/admins                                                     super_admin  [live-check]
+DELETE /admin/admins/:id                                               super_admin  [live-check]
+POST /admin/admins/:id/deactivate                                      super_admin  [live-check]
+GET /admin/admins/:id/deletion                                         super_admin  [live-check]
+POST /admin/admins/:id/reactivate                                      super_admin  [live-check]
+POST /admin/admins/:id/reinvite                                        super_admin  [live-check]
+POST /admin/admins/:id/reset-mfa                                       super_admin  [live-check]
+PATCH /admin/admins/:id/roles                                          super_admin  [live-check]
+GET /admin/admins/assignable                                           admin,compliance_admin,finance_admin,super_admin  [live-check]
+GET /admin/agents                                                      admin,compliance_admin,finance_admin,super_admin  [live-check]
+POST /admin/agents                                                     admin,super_admin  [live-check]
+DELETE /admin/agents/:id                                               admin,super_admin  [live-check]
+GET /admin/agents/:id                                                  admin,compliance_admin,finance_admin,super_admin  [live-check]
+GET /admin/agents/:id/bank-account                                     admin,compliance_admin,finance_admin,super_admin  [live-check]
+GET /admin/agents/:id/capability                                       admin,compliance_admin,finance_admin,super_admin  [live-check]
+POST /admin/agents/:id/deactivate                                      admin,super_admin  [live-check]
+GET /admin/agents/:id/deletion                                         admin,super_admin  [live-check]
+GET /admin/agents/:id/investors                                        admin,compliance_admin,finance_admin,super_admin  [live-check]
+POST /admin/agents/:id/lapse                                           admin,super_admin  [live-check]
+GET /admin/agents/:id/lapse-history                                    admin,compliance_admin,finance_admin,super_admin  [live-check]
+PUT /admin/agents/:id/licence                                          admin,super_admin  [live-check]
+POST /admin/agents/:id/reactivate                                      admin,super_admin  [live-check]
+POST /admin/agents/:id/reinstate                                       admin,super_admin  [live-check]
+POST /admin/agents/:id/reinvite                                        admin,super_admin  [live-check]
+GET /admin/agents/links                                                admin,compliance_admin,finance_admin,super_admin  [live-check]
+POST /admin/agents/links                                               admin,super_admin  [live-check]
+GET /admin/agents/links/:linkId/consent-document                       admin,super_admin  [live-check]
+POST /admin/agents/links/consent-document/presign                      admin,super_admin  [live-check]
+GET /admin/approvals                                                   admin,compliance_admin,finance_admin,super_admin  [live-check]
+POST /admin/approvals                                                  admin,compliance_admin,finance_admin,super_admin  [live-check]
+GET /admin/approvals/:id                                               admin,compliance_admin,finance_admin,super_admin  [live-check]
+POST /admin/approvals/:id/approve                                      admin,compliance_admin,finance_admin,super_admin  [live-check]
+POST /admin/approvals/:id/reject                                       admin,compliance_admin,finance_admin,super_admin  [live-check]
+POST /admin/approvals/:id/withdraw                                     admin,compliance_admin,finance_admin,super_admin  [live-check]
+GET /admin/approvals/actions                                           admin,compliance_admin,finance_admin,super_admin  [live-check]
+GET /admin/approvals/history                                           admin,compliance_admin,finance_admin,super_admin  [live-check]
+GET /admin/approvals/mine                                              admin,compliance_admin,finance_admin,super_admin  [live-check]
+GET /admin/audit-logs                                                  admin,super_admin  [live-check]
+GET /admin/audit-logs/:id                                              admin,super_admin  [live-check]
+GET /admin/audit-logs/actions                                          admin,super_admin  [live-check]
+GET /admin/audit-logs/export                                           admin,super_admin  [live-check]
+GET /admin/categories                                                  admin,super_admin  [live-check]
+POST /admin/categories                                                 admin,super_admin  [live-check]
+DELETE /admin/categories/:id                                           admin,super_admin  [live-check]
+GET /admin/categories/:id                                              admin,super_admin  [live-check]
+PATCH /admin/categories/:id                                            admin,super_admin  [live-check]
+GET /admin/categories/:id/deletion                                     admin,super_admin  [live-check]
+POST /admin/categories/:id/presign                                     admin,super_admin  [live-check]
+GET /admin/categories/:id/projects                                     admin,super_admin  [live-check]
+POST /admin/categories/:id/projects                                    admin,super_admin  [live-check]
+GET /admin/categories/:id/projects/:projectId                          admin,super_admin  [live-check]
+PATCH /admin/categories/:id/projects/:projectId                        admin,super_admin  [live-check]
+GET /admin/categories/:id/projects/:projectId/updates                  admin,super_admin  [live-check]
+POST /admin/categories/:id/projects/:projectId/updates                 admin,super_admin  [live-check]
+DELETE /admin/categories/:id/projects/:projectId/updates/:updateId     admin,super_admin  [live-check]
+PATCH /admin/categories/:id/projects/:projectId/updates/:updateId      admin,super_admin  [live-check]
+POST /admin/categories/:id/projects/:projectId/updates/:updateId/publish admin,super_admin  [live-check]
+POST /admin/categories/:id/projects/:projectId/updates/:updateId/retract admin,super_admin  [live-check]
+GET /admin/commissions                                                 admin,finance_admin,super_admin  [live-check]
+GET /admin/commissions/:id                                             admin,finance_admin,super_admin  [live-check]
+GET /admin/commissions/assessments                                     admin,finance_admin,super_admin  [live-check]
+GET /admin/commissions/batches                                         admin,finance_admin,super_admin  [live-check]
+GET /admin/commissions/batches/:id                                     admin,finance_admin,super_admin  [live-check]
+POST /admin/commissions/batches/:id/raise                              admin,finance_admin,super_admin  [live-check]
+POST /admin/commissions/batches/build                                  admin,finance_admin,super_admin  [live-check]
+GET /admin/commissions/debts                                           admin,finance_admin,super_admin  [live-check]
+POST /admin/commissions/debts/:id/write-off                            super_admin  [live-check]
+GET /admin/commissions/payments                                        admin,finance_admin,super_admin  [live-check]
+GET /admin/commissions/payments/:id                                    admin,finance_admin,super_admin  [live-check]
+POST /admin/commissions/payments/:id/hold                              admin,finance_admin,super_admin  [live-check]
+POST /admin/commissions/payments/:id/release                           admin,finance_admin,super_admin  [live-check]
+POST /admin/commissions/payments/:id/requeue                           admin,finance_admin,super_admin  [live-check]
+POST /admin/commissions/payments/:id/retry                             admin,finance_admin,super_admin  [live-check]
+GET /admin/commissions/settings                                        admin,finance_admin,super_admin  [live-check]
+PUT /admin/commissions/settings                                        super_admin  [live-check]
+GET /admin/commissions/tiers                                           admin,finance_admin,super_admin  [live-check]
+PUT /admin/commissions/tiers                                           super_admin  [live-check]
+GET /admin/compliance/:kycId                                           admin,compliance_admin,super_admin  [live-check]
+POST /admin/compliance/:kycId/decision                                 admin,compliance_admin,super_admin  [live-check]
+GET /admin/compliance/:kycId/document-requests                         admin,compliance_admin,super_admin  [live-check]
+POST /admin/compliance/:kycId/document-requests                        admin,compliance_admin,super_admin  [live-check]
+POST /admin/compliance/:kycId/document-requests/:requestId/cancel      admin,compliance_admin,super_admin  [live-check]
+PATCH /admin/compliance/:kycId/documents/:documentId                   admin,compliance_admin,super_admin  [live-check]
+PATCH /admin/compliance/:kycId/risk-level                              admin,compliance_admin,super_admin  [live-check]
+POST /admin/compliance/:kycId/screening                                admin,compliance_admin,super_admin  [live-check]
+PATCH /admin/compliance/:kycId/screening/:screeningResultId            admin,compliance_admin,super_admin  [live-check]
+GET /admin/compliance/queue                                            admin,compliance_admin,super_admin  [live-check]
+GET /admin/dashboard                                                   admin,compliance_admin,finance_admin,super_admin  [live-check]
+GET /admin/dashboard/overview                                          admin,super_admin  [live-check]
+PUT /admin/dashboard/overview                                          admin,super_admin  [live-check]
+POST /admin/dashboard/overview/image/presign                           admin,super_admin  [live-check]
+GET /admin/dashboard/stats                                             admin,compliance_admin,finance_admin,super_admin  [live-check]
+GET /admin/early-exits                                                 admin,finance_admin,super_admin  [live-check]
+GET /admin/early-exits/:id                                             admin,finance_admin,super_admin  [live-check]
+POST /admin/early-exits/:id/decision                                   admin,super_admin  [live-check]
+POST /admin/early-exits/:id/settlement                                 admin,finance_admin,super_admin  [live-check]
+GET /admin/esign/data-bindings                                         admin,super_admin  [live-check]
+GET /admin/esign/field-presets                                         admin,super_admin  [live-check]
+GET /admin/esign/investments/:investmentId/countersignature            admin,super_admin  [live-check]
+POST /admin/esign/investments/:investmentId/countersignature           admin,super_admin  [live-check]
+POST /admin/esign/investments/:investmentId/countersignature/presign   admin,super_admin  [live-check]
+GET /admin/esign/templates                                             admin,super_admin  [live-check]
+POST /admin/esign/templates                                            admin,super_admin  [live-check]
+DELETE /admin/esign/templates/:id                                      admin,super_admin  [live-check]
+GET /admin/esign/templates/:id                                         admin,super_admin  [live-check]
+PATCH /admin/esign/templates/:id                                       admin,super_admin  [live-check]
+GET /admin/esign/templates/:id/deletion                                admin,super_admin  [live-check]
+POST /admin/esign/templates/:id/fields                                 admin,super_admin  [live-check]
+DELETE /admin/esign/templates/:id/fields/:fieldId                      admin,super_admin  [live-check]
+PATCH /admin/esign/templates/:id/fields/:fieldId                       admin,super_admin  [live-check]
+GET /admin/esign/templates/:id/file                                    admin,super_admin  [live-check]
+POST /admin/esign/templates/:id/preview                                admin,super_admin  [live-check]
+POST /admin/esign/templates/:id/publish                                admin,super_admin  [live-check]
+POST /admin/esign/templates/:id/roles                                  admin,super_admin  [live-check]
+DELETE /admin/esign/templates/:id/roles/:roleId                        admin,super_admin  [live-check]
+PATCH /admin/esign/templates/:id/roles/:roleId                         admin,super_admin  [live-check]
+POST /admin/esign/templates/:id/versions                               admin,super_admin  [live-check]
+POST /admin/esign/templates/presign                                    admin,super_admin  [live-check]
+GET /admin/investments                                                 admin,finance_admin,super_admin  [live-check]
+DELETE /admin/investments/:id                                          admin,super_admin  [live-check]
+GET /admin/investments/:id                                             admin,finance_admin,super_admin  [live-check]
+GET /admin/investments/:id/agreement/download                          admin,finance_admin,super_admin  [live-check]
+GET /admin/investments/:id/deletion                                    admin,super_admin  [live-check]
+GET /admin/investments/:id/documents                                   admin,compliance_admin,finance_admin,super_admin  [live-check]
+GET /admin/investments/:id/documents/:documentId/download              admin,compliance_admin,finance_admin,super_admin  [live-check]
+POST /admin/investments/:id/manual-payment                             admin,finance_admin,super_admin  [live-check]
+GET /admin/investments/:id/manual-payment/options                      admin,finance_admin,super_admin  [live-check]
+GET /admin/investments/:id/returns                                     admin,finance_admin,super_admin  [live-check]
+POST /admin/investments/:id/roi-range                                  super_admin  [live-check]
+GET /admin/investors                                                   admin,finance_admin,super_admin  [live-check]
+DELETE /admin/investors/:investorId                                    admin,super_admin  [live-check]
+GET /admin/investors/:investorId                                       admin,finance_admin,super_admin  [live-check]
+GET /admin/investors/:investorId/bank-account                          admin,compliance_admin,finance_admin,super_admin  [live-check]
+GET /admin/investors/:investorId/deletion                              admin,super_admin  [live-check]
+GET /admin/ledger/accounts                                             admin,finance_admin,super_admin  [live-check]
+GET /admin/ledger/accounts/:accountId/postings                         admin,finance_admin,super_admin  [live-check]
+GET /admin/ledger/corrections                                          admin,finance_admin,super_admin  [live-check]
+POST /admin/ledger/corrections                                         admin,finance_admin,super_admin  [live-check]
+GET /admin/ledger/corrections/:id                                      admin,finance_admin,super_admin  [live-check]
+GET /admin/ledger/corrections/:id/document                             admin,finance_admin,super_admin  [live-check]
+GET /admin/ledger/corrections/accounts                                 admin,finance_admin,super_admin  [live-check]
+POST /admin/ledger/corrections/document/presign                        admin,finance_admin,super_admin  [live-check]
+POST /admin/ledger/corrections/preview                                 admin,finance_admin,super_admin  [live-check]
+GET /admin/ledger/journal                                              admin,finance_admin,super_admin  [live-check]
+GET /admin/ledger/journal/people                                       admin,finance_admin,super_admin  [live-check]
+GET /admin/ledger/journal/types                                        admin,finance_admin,super_admin  [live-check]
+GET /admin/ledger/transactions                                         admin,finance_admin,super_admin  [live-check]
+GET /admin/ledger/trial-balance                                        admin,finance_admin,super_admin  [live-check]
+GET /admin/maturity/investments                                        admin,finance_admin,super_admin  [live-check]
+GET /admin/maturity/investments/:id                                    admin,finance_admin,super_admin  [live-check]
+POST /admin/maturity/investments/:id/notice                            admin,super_admin  [live-check]
+POST /admin/maturity/investments/:id/plan                              admin,super_admin  [live-check]
+POST /admin/maturity/investments/:id/settlement                        admin,finance_admin,super_admin  [live-check]
+GET /admin/maturity/investments/:id/settlement/preview                 admin,finance_admin,super_admin  [live-check]
+POST /admin/maturity/investments/:id/withdrawals                       admin,finance_admin,super_admin  [live-check]
+POST /admin/maturity/reinvestments/:newInvestmentId/activate           admin,finance_admin,super_admin  [live-check]
+GET /admin/maturity/requests                                           admin,finance_admin,super_admin  [live-check]
+POST /admin/maturity/requests/:id/decline                              admin,super_admin  [live-check]
+GET /admin/maturity/settlements/:id                                    admin,finance_admin,super_admin  [live-check]
+GET /admin/notifications                                               admin,compliance_admin,finance_admin,super_admin  [live-check]
+POST /admin/notifications/:id/read                                     admin,compliance_admin,finance_admin,super_admin  [live-check]
+GET /admin/notifications/preferences                                   admin,compliance_admin,finance_admin,super_admin  [live-check]
+PATCH /admin/notifications/preferences                                 admin,compliance_admin,finance_admin,super_admin  [live-check]
+POST /admin/notifications/read-all                                     admin,compliance_admin,finance_admin,super_admin  [live-check]
+GET /admin/notifications/unread-count                                  admin,compliance_admin,finance_admin,super_admin  [live-check]
+GET /admin/package-performance/settings                                admin,super_admin  [live-check]
+PUT /admin/package-performance/settings                                super_admin  [live-check]
+GET /admin/packages                                                    admin,super_admin  [live-check]
+POST /admin/packages                                                   admin,super_admin  [live-check]
+DELETE /admin/packages/:id                                             admin,super_admin  [live-check]
+GET /admin/packages/:id                                                admin,super_admin  [live-check]
+PATCH /admin/packages/:id                                              admin,super_admin  [live-check]
+GET /admin/packages/:id/agreement-template                             admin,super_admin  [live-check]
+PUT /admin/packages/:id/agreement-template                             admin,super_admin  [live-check]
+PUT /admin/packages/:id/allocations                                    admin,super_admin  [live-check]
+POST /admin/packages/:id/archive                                       admin,super_admin  [live-check]
+PUT /admin/packages/:id/content                                        admin,super_admin  [live-check]
+GET /admin/packages/:id/deletion                                       admin,super_admin  [live-check]
+GET /admin/packages/:id/notes                                          admin,super_admin  [live-check]
+POST /admin/packages/:id/notes                                         admin,super_admin  [live-check]
+GET /admin/packages/:id/performance                                    admin,super_admin  [live-check]
+POST /admin/packages/:id/performance/:year                             admin,super_admin  [live-check]
+POST /admin/packages/:id/presign                                       admin,super_admin  [live-check]
+POST /admin/packages/:id/preview-link                                  admin,super_admin  [live-check]
+POST /admin/packages/:id/publish                                       admin,super_admin  [live-check]
+GET /admin/packages/:id/updates                                        admin,super_admin  [live-check]
+POST /admin/packages/:id/updates                                       admin,super_admin  [live-check]
+DELETE /admin/packages/:id/updates/:updateId                           admin,super_admin  [live-check]
+PATCH /admin/packages/:id/updates/:updateId                            admin,super_admin  [live-check]
+POST /admin/packages/:id/updates/:updateId/publish                     admin,super_admin  [live-check]
+GET /admin/packages/:id/versions                                       admin,super_admin  [live-check]
+GET /admin/packages/:id/versions/:versionNumber                        admin,super_admin  [live-check]
+GET /admin/packages/options                                            admin,finance_admin,super_admin  [live-check]
+GET /admin/payments/manual-accounts                                    admin,finance_admin,super_admin  [live-check]
+GET /admin/payments/manual-queue                                       admin,finance_admin,super_admin  [live-check]
+POST /admin/payments/outbound/:paymentId/manual-paid                   admin,finance_admin,super_admin  [live-check]
+POST /admin/payments/outbound/:paymentId/manual-returned               admin,finance_admin,super_admin  [live-check]
+POST /admin/payments/outbound/:paymentId/pay-manually                  admin,finance_admin,super_admin  [live-check]
+POST /admin/payments/outbound/:paymentId/reveal-destination            admin,finance_admin,super_admin  [live-check]
+POST /admin/payments/outbound/:paymentId/use-airwallex                 admin,finance_admin,super_admin  [live-check]
+POST /admin/payments/outbound/manual-paid                              admin,finance_admin,super_admin  [live-check]
+GET /admin/payments/reconciliations                                    admin,finance_admin,super_admin  [live-check]
+GET /admin/payments/reconciliations/:id                                admin,finance_admin,super_admin  [live-check]
+POST /admin/payments/reconciliations/:id/resolve                       admin,finance_admin,super_admin  [live-check]
+POST /admin/payments/reconciliations/:id/unmatch                       admin,finance_admin,super_admin  [live-check]
+GET /admin/payments/reverse-reconciliation                             admin,finance_admin,super_admin  [live-check]
+GET /admin/payments/settings                                           admin,finance_admin,super_admin  [live-check]
+PUT /admin/payments/settings/outbound-rail                             super_admin  [live-check]
+GET /admin/payments/stuck-records                                      admin,finance_admin,super_admin  [live-check]
+GET /admin/payouts                                                     admin,compliance_admin,finance_admin,super_admin  [live-check]
+GET /admin/payouts/:id                                                 admin,compliance_admin,finance_admin,super_admin  [live-check]
+POST /admin/payouts/:id/hold                                           admin,compliance_admin,finance_admin,super_admin  [live-check]
+POST /admin/payouts/:id/release                                        admin,compliance_admin,finance_admin,super_admin  [live-check]
+POST /admin/payouts/:id/requeue                                        admin,finance_admin,super_admin  [live-check]
+POST /admin/payouts/:id/retry                                          admin,finance_admin,super_admin  [live-check]
+GET /admin/payouts/batches                                             admin,finance_admin,super_admin  [live-check]
+GET /admin/payouts/batches/:id                                         admin,finance_admin,super_admin  [live-check]
+POST /admin/payouts/batches/:id/raise                                  admin,finance_admin,super_admin  [live-check]
+POST /admin/payouts/batches/build                                      admin,finance_admin,super_admin  [live-check]
+GET /admin/payouts/settings                                            admin,finance_admin,super_admin  [live-check]
+PATCH /admin/payouts/settings/minimum                                  admin,super_admin  [live-check]
+PUT /admin/payouts/settings/sending                                    super_admin  [live-check]
+GET /admin/payouts/waiting                                             admin,finance_admin,super_admin  [live-check]
+GET /admin/pools                                                       admin,finance_admin,super_admin  [live-check]
+POST /admin/pools                                                      admin,finance_admin,super_admin  [live-check]
+GET /admin/pools/:id                                                   admin,finance_admin,super_admin  [live-check]
+POST /admin/pools/:id/dissolve                                         admin,finance_admin,super_admin  [live-check]
+POST /admin/pools/:id/members                                          admin,finance_admin,super_admin  [live-check]
+POST /admin/pools/:id/members/:investmentId/remove                     admin,finance_admin,super_admin  [live-check]
+POST /admin/pools/:id/members/replace                                  admin,finance_admin,super_admin  [live-check]
+POST /admin/pools/:id/reopen                                           admin,finance_admin,super_admin  [live-check]
+GET /admin/pools/settings                                              admin,finance_admin,super_admin  [live-check]
+PUT /admin/pools/settings                                              admin,super_admin  [live-check]
+PUT /admin/pools/settings/disclaimer                                   admin,super_admin  [live-check]
+GET /admin/profit-periods                                              admin,finance_admin,super_admin  [live-check]
+POST /admin/profit-periods                                             admin,finance_admin,super_admin  [live-check]
+DELETE /admin/profit-periods/:id                                       admin,finance_admin,super_admin  [live-check]
+GET /admin/profit-periods/:id                                          admin,finance_admin,super_admin  [live-check]
+PATCH /admin/profit-periods/:id                                        admin,finance_admin,super_admin  [live-check]
+GET /admin/profit-periods/:id/preview                                  admin,finance_admin,super_admin  [live-check]
+POST /admin/profit-periods/:id/raise                                   admin,finance_admin,super_admin  [live-check]
+POST /admin/profit-periods/:id/reverse                                 admin,finance_admin,super_admin  [live-check]
+GET /admin/profit-periods/due                                          admin,finance_admin,super_admin  [live-check]
+GET /admin/profit-periods/next                                         admin,finance_admin,super_admin  [live-check]
+GET /admin/refunds                                                     admin,finance_admin,super_admin  [live-check]
+POST /admin/refunds                                                    admin,finance_admin,super_admin  [live-check]
+GET /admin/refunds/:id                                                 admin,finance_admin,super_admin  [live-check]
+POST /admin/refunds/:id/cancel                                         admin,finance_admin,super_admin  [live-check]
+POST /admin/refunds/:id/retry                                          admin,finance_admin,super_admin  [live-check]
+GET /admin/refunds/preview                                             admin,finance_admin,super_admin  [live-check]
+GET /admin/reports                                                     admin,compliance_admin,finance_admin,super_admin  [live-check]
+POST /admin/reports                                                    admin,compliance_admin,finance_admin,super_admin  [live-check]
+GET /admin/reports/:id                                                 admin,compliance_admin,finance_admin,super_admin  [live-check]
+GET /admin/reports/:id/files/:fileId/download                          admin,compliance_admin,finance_admin,super_admin  [live-check]
+GET /admin/reports/kinds                                               admin,compliance_admin,finance_admin,super_admin  [live-check]
+GET /admin/returns/balances-check                                      admin,finance_admin,super_admin  [live-check]
+GET /admin/spvs                                                        admin,super_admin  [live-check]
+POST /admin/spvs                                                       admin,super_admin  [live-check]
+DELETE /admin/spvs/:id                                                 admin,super_admin  [live-check]
+PATCH /admin/spvs/:id                                                  admin,super_admin  [live-check]
+GET /admin/spvs/:id/deletion                                           admin,super_admin  [live-check]
+GET /admin/statement-batches                                           admin,finance_admin,super_admin  [live-check]
+POST /admin/statement-batches                                          admin,super_admin  [live-check]
+GET /admin/statement-batches/:id                                       admin,finance_admin,super_admin  [live-check]
+POST /admin/statement-batches/:id/discard                              admin,super_admin  [live-check]
+POST /admin/statement-batches/:id/exclude                              admin,super_admin  [live-check]
+POST /admin/statement-batches/:id/follow-up                            admin,super_admin  [live-check]
+GET /admin/statement-batches/:id/items                                 admin,finance_admin,super_admin  [live-check]
+GET /admin/statement-batches/:id/items/:itemId/download                admin,finance_admin,super_admin  [live-check]
+POST /admin/statement-batches/:id/raise                                admin,finance_admin,super_admin  [live-check]
+POST /admin/statement-batches/:id/regenerate                           admin,super_admin  [live-check]
+POST /admin/statement-batches/:id/reopen                               admin,super_admin  [live-check]
+POST /admin/statement-batches/corrections                              admin,super_admin  [live-check]
+GET /admin/tickets                                                     admin,compliance_admin,finance_admin,super_admin  [live-check]
+GET /admin/tickets/:id                                                 admin,compliance_admin,finance_admin,super_admin  [live-check]
+POST /admin/tickets/:id/assign                                         admin,super_admin  [live-check]
+GET /admin/tickets/:id/attachments/:attachmentId/download              admin,compliance_admin,finance_admin,super_admin  [live-check]
+POST /admin/tickets/:id/attachments/presign                            admin,super_admin  [live-check]
+POST /admin/tickets/:id/notes                                          admin,super_admin  [live-check]
+POST /admin/tickets/:id/replies                                        admin,super_admin  [live-check]
+POST /admin/tickets/:id/status                                         admin,super_admin  [live-check]
+GET /admin/withdrawals                                                 admin,finance_admin,super_admin  [live-check]
+GET /admin/withdrawals/:id                                             admin,finance_admin,super_admin  [live-check]
+POST /admin/withdrawals/:id/cancel                                     admin,finance_admin,super_admin  [live-check]
+POST /admin/withdrawals/:id/hold                                       admin,finance_admin,super_admin  [live-check]
+POST /admin/withdrawals/:id/release                                    admin,finance_admin,super_admin  [live-check]
+POST /admin/withdrawals/:id/retry                                      admin,finance_admin,super_admin  [live-check]
+GET /agent/bank-account                                                agent  [live-check]
+POST /agent/bank-account/changes                                       agent  [live-check]
+POST /agent/bank-account/changes/:changeId/cancel                      agent  [live-check]
+POST /agent/bank-account/changes/:changeId/confirm                     agent  [live-check]
+POST /agent/bank-account/changes/:changeId/resend                      agent  [live-check]
+GET /agent/bank-account/requirements                                   agent  [live-check]
+GET /agent/commissions                                                 agent  [live-check]
+GET /agent/commissions/:id                                             agent  [live-check]
+GET /agent/dashboard                                                   agent  [live-check]
+GET /agent/debts                                                       agent  [live-check]
+GET /agent/investors                                                   agent  [live-check]
+GET /agent/investors/:id                                               agent  [live-check]
+GET /agent/me                                                          agent  [live-check]
+GET /agent/notes                                                       agent  [live-check]
+POST /agent/notes                                                      agent  [live-check]
+DELETE /agent/notes/:id                                                agent  [live-check]
+PATCH /agent/notes/:id                                                 agent  [live-check]
+GET /agent/notifications                                               agent  [live-check]
+POST /agent/notifications/:id/read                                     agent  [live-check]
+POST /agent/notifications/read-all                                     agent  [live-check]
+GET /agent/notifications/unread-count                                  agent  [live-check]
+GET /agent/payments                                                    agent  [live-check]
+GET /agent/payments/:id                                                agent  [live-check]
+GET /agent/pipeline                                                    agent  [live-check]
+POST /auth/change-password                                             any signed-in account
+POST /auth/forgot-password                                             public  [limits: forgot-ip, forgot-account]
+POST /auth/login                                                       public  [limits: login-ip, login-account]
+POST /auth/logout                                                      public  [limits: logout-ip]
+GET /auth/me                                                           any signed-in account
+GET /auth/mfa                                                          admin,compliance_admin,finance_admin,super_admin  [live-check]
+POST /auth/mfa/enroll/confirm                                          admin,compliance_admin,finance_admin,super_admin  [live-check]
+POST /auth/mfa/enroll/request-code                                     admin,compliance_admin,finance_admin,super_admin  [live-check]
+POST /auth/mfa/enroll/start                                            admin,compliance_admin,finance_admin,super_admin  [live-check]
+DELETE /auth/mfa/move                                                  admin,compliance_admin,finance_admin,super_admin  [live-check]
+POST /auth/mfa/move/confirm                                            admin,compliance_admin,finance_admin,super_admin  [limits: mfa-move-confirm-ip, mfa-move-confirm-user]  [live-check]
+POST /auth/mfa/move/request-code                                       admin,compliance_admin,finance_admin,super_admin  [limits: mfa-move-code-ip, mfa-move-code-user]  [live-check]
+POST /auth/mfa/move/start                                              admin,compliance_admin,finance_admin,super_admin  [limits: mfa-move-start-ip, mfa-move-start-user]  [live-check]
+POST /auth/mfa/recovery-codes/regenerate                               admin,compliance_admin,finance_admin,super_admin  [live-check]
+POST /auth/mfa/verify                                                  public  [limits: mfa-verify-ip]
+POST /auth/mobile/login                                                public  [limits: login-ip, login-account]
+POST /auth/mobile/logout                                               public  [limits: logout-ip]
+POST /auth/mobile/mfa/verify                                           public  [limits: mfa-verify-ip]
+POST /auth/mobile/refresh                                              public  [limits: refresh-ip]
+POST /auth/refresh                                                     public  [limits: refresh-ip]
+POST /auth/register                                                    public  [limits: register-ip, register-account]
+POST /auth/resend-otp                                                  public  [limits: resend-otp-ip, resend-otp-account]
+POST /auth/reset-password                                              public  [limits: reset-password-ip]
+POST /auth/set-password                                                public  [limits: set-password-ip]
+POST /auth/verify-email                                                public  [limits: verify-email-ip]
+POST /aw-webhook                                                       public
+GET /categories/:id                                                    investor,premium_investor
+GET /categories/:id/projects                                           investor,premium_investor
+GET /dashboard/overview                                                investor,premium_investor
+GET /dashboard/stats                                                   investor,premium_investor
+GET /documents                                                         investor,premium_investor
+GET /documents/:kind/:id/download                                      investor,premium_investor
+POST /email/unsubscribe                                                public  [limits: email-unsubscribe-ip]
+POST /email/unsubscribe/one-click                                      public  [limits: email-unsubscribe-ip]
+GET /esign/envelopes/:envelopeId/download                              investor,premium_investor
+GET /esign/envelopes/:envelopeId/party-details                         investor,premium_investor
+PATCH /esign/envelopes/:envelopeId/party-details                       investor,premium_investor
+GET /esign/envelopes/:envelopeId/preview                               investor,premium_investor
+POST /esign/envelopes/:envelopeId/sign                                 investor,premium_investor
+POST /esign/envelopes/:envelopeId/signature-uploads/presign            investor,premium_investor
+GET /esign/envelopes/:envelopeId/terms                                 investor,premium_investor
+PATCH /esign/envelopes/:envelopeId/terms                               investor,premium_investor
+POST /esign/investments/:investmentId/envelope                         investor,premium_investor
+GET /health                                                            public
+GET /investments                                                       investor,premium_investor
+POST /investments                                                      investor,premium_investor
+GET /investments/:id                                                   investor,premium_investor
+PATCH /investments/:id                                                 investor,premium_investor
+POST /investments/:id/cancel                                           investor,premium_investor
+POST /investments/:id/dev/funds-received                               admin,compliance_admin,finance_admin,super_admin
+GET /investments/:id/early-exit                                        investor,premium_investor
+POST /investments/:id/early-exit                                       investor,premium_investor
+POST /investments/:id/early-exit/cancel                                investor,premium_investor
+GET /investments/:id/funding-instructions                              investor,premium_investor
+GET /investments/:id/maturity                                          investor,premium_investor
+POST /investments/:id/maturity/request                                 investor,premium_investor
+POST /investments/:id/maturity/request/cancel                          investor,premium_investor
+GET /investments/:id/payment-instructions                              investor,premium_investor
+POST /investments/:id/payment-sent                                     investor,premium_investor
+GET /investments/:id/spread                                            investor,premium_investor
+GET /investments/pooling-disclaimer                                    investor,premium_investor
+GET /investors/me/agreement-profile                                    investor,premium_investor
+PATCH /investors/me/agreement-profile                                  investor,premium_investor
+GET /investors/me/bank-account                                         investor,premium_investor
+POST /investors/me/bank-account/changes                                investor,premium_investor
+POST /investors/me/bank-account/changes/:changeId/cancel               investor,premium_investor
+POST /investors/me/bank-account/changes/:changeId/confirm              investor,premium_investor
+POST /investors/me/bank-account/changes/:changeId/resend               investor,premium_investor
+GET /investors/me/bank-account/requirements                            investor,premium_investor
+POST /kyc/documents                                                    investor,premium_investor
+DELETE /kyc/documents/:id                                              investor,premium_investor
+GET /kyc/documents/:id/download                                        investor,premium_investor
+POST /kyc/documents/presign                                            investor,premium_investor
+GET /kyc/me                                                            investor,premium_investor
+PATCH /kyc/me/basic-info                                               investor,premium_investor
+PUT /kyc/me/company                                                    investor,premium_investor
+GET /kyc/me/document-requests                                          investor,premium_investor
+PUT /kyc/me/individual-details                                         investor,premium_investor
+PATCH /kyc/me/investor-type                                            investor,premium_investor
+POST /kyc/me/restart                                                   investor,premium_investor
+PUT /kyc/me/source-of-funds                                            investor,premium_investor
+POST /kyc/me/submit                                                    investor,premium_investor
+POST /maturity/requests/:id/commit-reinvestment                        investor,premium_investor
+GET /notifications                                                     investor,premium_investor
+POST /notifications/:id/read                                           investor,premium_investor
+GET /notifications/preferences                                         investor,premium_investor
+PATCH /notifications/preferences                                       investor,premium_investor
+POST /notifications/read-all                                           investor,premium_investor
+GET /notifications/unread-count                                        investor,premium_investor
+GET /packages                                                          any signed-in account
+GET /packages/:id                                                      any signed-in account
+GET /packages/:id/performance                                          investor,premium_investor
+GET /packages/:id/preview                                              public  [limits: package-preview-ip]
+GET /packages/:id/updates                                              investor,premium_investor
+GET /portfolio                                                         investor,premium_investor
+GET /portfolio/activity                                                investor,premium_investor
+GET /portfolio/transactions                                            investor,premium_investor
+GET /projects/:id                                                      investor,premium_investor
+GET /projects/:id/updates                                              investor,premium_investor
+GET /projects/updates/latest                                           investor,premium_investor
+GET /statements                                                        investor,premium_investor
+POST /statements                                                       investor,premium_investor
+GET /statements/:id/download                                           investor,premium_investor
+GET /tickets                                                           investor,premium_investor
+POST /tickets                                                          investor,premium_investor
+GET /tickets/:id                                                       investor,premium_investor
+GET /tickets/:id/attachments/:attachmentId/download                    investor,premium_investor
+POST /tickets/:id/close                                                investor,premium_investor
+POST /tickets/:id/replies                                              investor,premium_investor
+POST /tickets/attachments/presign                                      investor,premium_investor
+GET /tickets/summary                                                   investor,premium_investor

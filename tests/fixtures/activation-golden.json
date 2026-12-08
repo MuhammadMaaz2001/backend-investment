@@ -1,0 +1,846 @@
+{
+  "exact deposit": {
+    "scenario": "exact deposit",
+    "ledger": [
+      {
+        "type": "deposit_received",
+        "sourceType": "investment",
+        "source": "<INV>",
+        "reference": "<REF>",
+        "key": "deposit_received:<INV>:<PAY1>",
+        "remarks": null,
+        "postings": [
+          {
+            "owner": "investor:<INVESTOR>",
+            "account": "pending_deposit",
+            "direction": "debit",
+            "amount": "50000.00"
+          },
+          {
+            "owner": "investor:<INVESTOR>",
+            "account": "principal",
+            "direction": "credit",
+            "amount": "50000.00"
+          }
+        ]
+      },
+      {
+        "type": "investment_activation",
+        "sourceType": "investment",
+        "source": "<INV>",
+        "reference": "<REF>",
+        "key": "investment_activation:<INV>",
+        "remarks": null,
+        "postings": [
+          {
+            "owner": "category:<CAT1>",
+            "account": "category_allocation",
+            "direction": "debit",
+            "amount": "30000.00"
+          },
+          {
+            "owner": "category:<CAT2>",
+            "account": "category_allocation",
+            "direction": "debit",
+            "amount": "20000.00"
+          },
+          {
+            "owner": "investor:<INVESTOR>",
+            "account": "locked_principal",
+            "direction": "credit",
+            "amount": "50000.00"
+          },
+          {
+            "owner": "investor:<INVESTOR>",
+            "account": "pending_deposit",
+            "direction": "credit",
+            "amount": "20000.00"
+          },
+          {
+            "owner": "investor:<INVESTOR>",
+            "account": "pending_deposit",
+            "direction": "credit",
+            "amount": "30000.00"
+          },
+          {
+            "owner": "investor:<INVESTOR>",
+            "account": "principal",
+            "direction": "debit",
+            "amount": "50000.00"
+          }
+        ]
+      }
+    ],
+    "events": [
+      {
+        "type": "funds_received",
+        "from": "pending_funding",
+        "to": "funding_received",
+        "actorKind": "system",
+        "metadata": {
+          "amountReceived": "50000.00",
+          "committedPrincipal": "50000.00"
+        }
+      },
+      {
+        "type": "awaiting_approval",
+        "from": "funding_received",
+        "to": "pending_approval",
+        "actorKind": "system",
+        "metadata": {
+          "amountReceived": "50000.00",
+          "committedPrincipal": "50000.00"
+        }
+      },
+      {
+        "type": "activated",
+        "from": "pending_approval",
+        "to": "active",
+        "actorKind": "admin",
+        "metadata": {
+          "approvalRequestId": "<APPROVAL>",
+          "deployedPrincipal": "50000.00",
+          "investorRfidAssigned": "<RFID>"
+        }
+      }
+    ],
+    "investment": {
+      "status": "active",
+      "principal": "50000.00",
+      "amountReceived": "50000.00",
+      "tenureYearsFromStartToMaturity": 3,
+      "lockInEqualsMaturity": true,
+      "allocations": [
+        "<CAT1>=0.6000",
+        "<CAT2>=0.4000"
+      ]
+    },
+    "approval": {
+      "entityType": "investment",
+      "action": "activate",
+      "status": "approved",
+      "requestedAmount": "50000.00",
+      "directBySuperAdmin": false
+    },
+    "investorNotices": [
+      "investment.activated/email",
+      "investment.activated/in_app",
+      "investment.funds_received/email",
+      "investment.funds_received/in_app"
+    ],
+    "rfidAssigned": true,
+    "premium": false,
+    "balances": [
+      "category:<CAT1>:category_allocation=30000.00",
+      "category:<CAT2>:category_allocation=20000.00",
+      "investor:<INVESTOR>:locked_principal=50000.00",
+      "investor:<INVESTOR>:pending_deposit=0.00",
+      "investor:<INVESTOR>:principal=0.00"
+    ]
+  },
+  "exact deposit, introduced by an agent (commission accrued)": {
+    "scenario": "exact deposit, introduced by an agent (commission accrued)",
+    "ledger": [
+      {
+        "type": "commission_accrual",
+        "sourceType": "commission",
+        "source": "<COMMISSION>",
+        "reference": "<REF>",
+        "key": "commission_accrual:<INV>",
+        "remarks": "Commission of USD 7500.00 recorded for investment <REF>: the 2.50% tier the investor's total under agent <AGENT_CODE> reached, on this investment's USD 300000.00. It comes out of the company's share and is owed to the agent.",
+        "postings": [
+          {
+            "owner": "agent:<AGENT>",
+            "account": "commission_payable",
+            "direction": "credit",
+            "amount": "7500.00"
+          },
+          {
+            "owner": "platform",
+            "account": "bricketx_share",
+            "direction": "debit",
+            "amount": "7500.00"
+          }
+        ]
+      },
+      {
+        "type": "deposit_received",
+        "sourceType": "investment",
+        "source": "<INV>",
+        "reference": "<REF>",
+        "key": "deposit_received:<INV>:<PAY1>",
+        "remarks": null,
+        "postings": [
+          {
+            "owner": "investor:<INVESTOR>",
+            "account": "pending_deposit",
+            "direction": "debit",
+            "amount": "300000.00"
+          },
+          {
+            "owner": "investor:<INVESTOR>",
+            "account": "principal",
+            "direction": "credit",
+            "amount": "300000.00"
+          }
+        ]
+      },
+      {
+        "type": "investment_activation",
+        "sourceType": "investment",
+        "source": "<INV>",
+        "reference": "<REF>",
+        "key": "investment_activation:<INV>",
+        "remarks": null,
+        "postings": [
+          {
+            "owner": "category:<CAT1>",
+            "account": "category_allocation",
+            "direction": "debit",
+            "amount": "180000.00"
+          },
+          {
+            "owner": "category:<CAT2>",
+            "account": "category_allocation",
+            "direction": "debit",
+            "amount": "120000.00"
+          },
+          {
+            "owner": "investor:<INVESTOR>",
+            "account": "locked_principal",
+            "direction": "credit",
+            "amount": "300000.00"
+          },
+          {
+            "owner": "investor:<INVESTOR>",
+            "account": "pending_deposit",
+            "direction": "credit",
+            "amount": "120000.00"
+          },
+          {
+            "owner": "investor:<INVESTOR>",
+            "account": "pending_deposit",
+            "direction": "credit",
+            "amount": "180000.00"
+          },
+          {
+            "owner": "investor:<INVESTOR>",
+            "account": "principal",
+            "direction": "debit",
+            "amount": "300000.00"
+          }
+        ]
+      }
+    ],
+    "events": [
+      {
+        "type": "funds_received",
+        "from": "pending_funding",
+        "to": "funding_received",
+        "actorKind": "system",
+        "metadata": {
+          "amountReceived": "300000.00",
+          "committedPrincipal": "300000.00"
+        }
+      },
+      {
+        "type": "awaiting_approval",
+        "from": "funding_received",
+        "to": "pending_approval",
+        "actorKind": "system",
+        "metadata": {
+          "amountReceived": "300000.00",
+          "committedPrincipal": "300000.00"
+        }
+      },
+      {
+        "type": "activated",
+        "from": "pending_approval",
+        "to": "active",
+        "actorKind": "admin",
+        "metadata": {
+          "approvalRequestId": "<APPROVAL>",
+          "deployedPrincipal": "300000.00",
+          "investorRfidAssigned": "<RFID>"
+        }
+      }
+    ],
+    "investment": {
+      "status": "active",
+      "principal": "300000.00",
+      "amountReceived": "300000.00",
+      "tenureYearsFromStartToMaturity": 3,
+      "lockInEqualsMaturity": true,
+      "allocations": [
+        "<CAT1>=0.6000",
+        "<CAT2>=0.4000"
+      ]
+    },
+    "approval": {
+      "entityType": "investment",
+      "action": "activate",
+      "status": "approved",
+      "requestedAmount": "300000.00",
+      "directBySuperAdmin": false
+    },
+    "investorNotices": [
+      "investment.activated/email",
+      "investment.activated/in_app",
+      "investment.funds_received/email",
+      "investment.funds_received/in_app"
+    ],
+    "rfidAssigned": true,
+    "premium": false,
+    "balances": [
+      "agent:<AGENT>:commission_payable=7500.00",
+      "category:<CAT1>:category_allocation=180000.00",
+      "category:<CAT2>:category_allocation=120000.00",
+      "investor:<INVESTOR>:locked_principal=300000.00",
+      "investor:<INVESTOR>:pending_deposit=0.00",
+      "investor:<INVESTOR>:principal=0.00"
+    ],
+    "agent": {
+      "commission": {
+        "status": "accrued",
+        "rate": "2.50",
+        "base": "300000.00",
+        "amount": "7500.00",
+        "tierMin": "250000.00",
+        "payableFromIsStart": true,
+        "clawbackUntilIsOneYearOn": true,
+        "events": [
+          "accrued:accrued:admin"
+        ]
+      },
+      "assessment": {
+        "outcome": "commission",
+        "before": "0.00",
+        "after": "300000.00",
+        "counts": true
+      },
+      "notices": [
+        "agent.commission_recorded/in_app"
+      ],
+      "bricketxShare": "-7500.00"
+    }
+  },
+  "overpaid by 500, excess set aside": {
+    "scenario": "overpaid by 500, excess set aside",
+    "ledger": [
+      {
+        "type": "deposit_received",
+        "sourceType": "investment",
+        "source": "<INV>",
+        "reference": "<REF>",
+        "key": "deposit_received:<INV>:<PAY1>",
+        "remarks": "Amount received (50500.00) differs from the committed/signed principal (50000.00) — the signed principal is left unchanged; the actual amount received is recorded separately. This is an overpayment — at activation, deployment will be capped at the committed principal and the 500.00 excess routed to suspense for an admin to resolve.",
+        "postings": [
+          {
+            "owner": "investor:<INVESTOR>",
+            "account": "pending_deposit",
+            "direction": "debit",
+            "amount": "50500.00"
+          },
+          {
+            "owner": "investor:<INVESTOR>",
+            "account": "principal",
+            "direction": "credit",
+            "amount": "50500.00"
+          }
+        ]
+      },
+      {
+        "type": "investment_activation",
+        "sourceType": "investment",
+        "source": "<INV>",
+        "reference": "<REF>",
+        "key": "investment_activation:<INV>",
+        "remarks": "Deployed amount ($50000.00) is capped at the committed principal — investment <REF> received $50500.00, of which a $500.00 excess was routed to suspense instead of being deployed. See this investment's overpayment_routed_to_suspense ledger transaction.",
+        "postings": [
+          {
+            "owner": "category:<CAT1>",
+            "account": "category_allocation",
+            "direction": "debit",
+            "amount": "30000.00"
+          },
+          {
+            "owner": "category:<CAT2>",
+            "account": "category_allocation",
+            "direction": "debit",
+            "amount": "20000.00"
+          },
+          {
+            "owner": "investor:<INVESTOR>",
+            "account": "locked_principal",
+            "direction": "credit",
+            "amount": "50000.00"
+          },
+          {
+            "owner": "investor:<INVESTOR>",
+            "account": "pending_deposit",
+            "direction": "credit",
+            "amount": "20000.00"
+          },
+          {
+            "owner": "investor:<INVESTOR>",
+            "account": "pending_deposit",
+            "direction": "credit",
+            "amount": "30000.00"
+          },
+          {
+            "owner": "investor:<INVESTOR>",
+            "account": "principal",
+            "direction": "debit",
+            "amount": "50000.00"
+          }
+        ]
+      },
+      {
+        "type": "overpayment_routed_to_suspense",
+        "sourceType": "investment",
+        "source": "<INV>",
+        "reference": "<REF>",
+        "key": "overpayment_routed_to_suspense:<INV>",
+        "remarks": "Investment <REF> received $50500.00 against a committed $50000.00 — the $500.00 excess is not deployed; it is routed to suspense for an admin to resolve (refund, or apply elsewhere).",
+        "postings": [
+          {
+            "owner": "investor:<INVESTOR>",
+            "account": "pending_deposit",
+            "direction": "credit",
+            "amount": "500.00"
+          },
+          {
+            "owner": "investor:<INVESTOR>",
+            "account": "principal",
+            "direction": "debit",
+            "amount": "500.00"
+          },
+          {
+            "owner": "platform",
+            "account": "manual_adjustment",
+            "direction": "credit",
+            "amount": "500.00"
+          },
+          {
+            "owner": "platform",
+            "account": "suspense",
+            "direction": "debit",
+            "amount": "500.00"
+          }
+        ]
+      }
+    ],
+    "events": [
+      {
+        "type": "funds_received",
+        "from": "pending_funding",
+        "to": "funding_received",
+        "actorKind": "system",
+        "metadata": {
+          "amountReceived": "50500.00",
+          "committedPrincipal": "50000.00"
+        }
+      },
+      {
+        "type": "awaiting_approval",
+        "from": "funding_received",
+        "to": "pending_approval",
+        "actorKind": "system",
+        "metadata": {
+          "amountReceived": "50500.00",
+          "committedPrincipal": "50000.00"
+        }
+      },
+      {
+        "type": "activated",
+        "from": "pending_approval",
+        "to": "active",
+        "actorKind": "admin",
+        "metadata": {
+          "approvalRequestId": "<APPROVAL>",
+          "deployedPrincipal": "50000.00",
+          "investorRfidAssigned": "<RFID>"
+        }
+      }
+    ],
+    "investment": {
+      "status": "active",
+      "principal": "50000.00",
+      "amountReceived": "50500.00",
+      "tenureYearsFromStartToMaturity": 3,
+      "lockInEqualsMaturity": true,
+      "allocations": [
+        "<CAT1>=0.6000",
+        "<CAT2>=0.4000"
+      ]
+    },
+    "approval": {
+      "entityType": "investment",
+      "action": "activate",
+      "status": "approved",
+      "requestedAmount": "50000.00",
+      "directBySuperAdmin": false
+    },
+    "investorNotices": [
+      "investment.activated/email",
+      "investment.activated/in_app",
+      "investment.funds_received/email",
+      "investment.funds_received/in_app"
+    ],
+    "rfidAssigned": true,
+    "premium": false,
+    "balances": [
+      "category:<CAT1>:category_allocation=30000.00",
+      "category:<CAT2>:category_allocation=20000.00",
+      "investor:<INVESTOR>:locked_principal=50000.00",
+      "investor:<INVESTOR>:pending_deposit=0.00",
+      "investor:<INVESTOR>:principal=0.00"
+    ]
+  },
+  "short by 2000, then topped up": {
+    "scenario": "short by 2000, then topped up",
+    "ledger": [
+      {
+        "type": "deposit_received",
+        "sourceType": "investment",
+        "source": "<INV>",
+        "reference": "<REF>",
+        "key": "deposit_received:<INV>:<PAY1>",
+        "remarks": "Amount received (48000.00) is short of the committed/signed principal (50000.00) by 2000.00 — more than the $100.00 limit the company covers automatically. Activation is blocked until an admin resolves it: request the difference from the investor, or refund.",
+        "postings": [
+          {
+            "owner": "investor:<INVESTOR>",
+            "account": "pending_deposit",
+            "direction": "debit",
+            "amount": "48000.00"
+          },
+          {
+            "owner": "investor:<INVESTOR>",
+            "account": "principal",
+            "direction": "credit",
+            "amount": "48000.00"
+          }
+        ]
+      },
+      {
+        "type": "deposit_received",
+        "sourceType": "investment",
+        "source": "<INV>",
+        "reference": "<REF>",
+        "key": "deposit_received:<INV>:<PAY2>",
+        "remarks": "A further $2000.00 was received for investment <REF>, topping up what had been received to $50000.00 against the committed $50000.00.",
+        "postings": [
+          {
+            "owner": "investor:<INVESTOR>",
+            "account": "pending_deposit",
+            "direction": "debit",
+            "amount": "2000.00"
+          },
+          {
+            "owner": "investor:<INVESTOR>",
+            "account": "principal",
+            "direction": "credit",
+            "amount": "2000.00"
+          }
+        ]
+      },
+      {
+        "type": "investment_activation",
+        "sourceType": "investment",
+        "source": "<INV>",
+        "reference": "<REF>",
+        "key": "investment_activation:<INV>",
+        "remarks": null,
+        "postings": [
+          {
+            "owner": "category:<CAT1>",
+            "account": "category_allocation",
+            "direction": "debit",
+            "amount": "30000.00"
+          },
+          {
+            "owner": "category:<CAT2>",
+            "account": "category_allocation",
+            "direction": "debit",
+            "amount": "20000.00"
+          },
+          {
+            "owner": "investor:<INVESTOR>",
+            "account": "locked_principal",
+            "direction": "credit",
+            "amount": "50000.00"
+          },
+          {
+            "owner": "investor:<INVESTOR>",
+            "account": "pending_deposit",
+            "direction": "credit",
+            "amount": "20000.00"
+          },
+          {
+            "owner": "investor:<INVESTOR>",
+            "account": "pending_deposit",
+            "direction": "credit",
+            "amount": "30000.00"
+          },
+          {
+            "owner": "investor:<INVESTOR>",
+            "account": "principal",
+            "direction": "debit",
+            "amount": "50000.00"
+          }
+        ]
+      }
+    ],
+    "events": [
+      {
+        "type": "funding_shortfall",
+        "from": "pending_funding",
+        "to": "funding_shortfall",
+        "actorKind": "system",
+        "metadata": {
+          "amountReceived": "48000.00",
+          "committedPrincipal": "50000.00"
+        }
+      },
+      {
+        "type": "awaiting_approval",
+        "from": "funding_shortfall",
+        "to": "pending_approval",
+        "actorKind": "system",
+        "metadata": {
+          "amountReceived": "50000.00",
+          "committedPrincipal": "50000.00"
+        }
+      },
+      {
+        "type": "activated",
+        "from": "pending_approval",
+        "to": "active",
+        "actorKind": "admin",
+        "metadata": {
+          "approvalRequestId": "<APPROVAL>",
+          "deployedPrincipal": "50000.00",
+          "investorRfidAssigned": "<RFID>"
+        }
+      }
+    ],
+    "investment": {
+      "status": "active",
+      "principal": "50000.00",
+      "amountReceived": "50000.00",
+      "tenureYearsFromStartToMaturity": 3,
+      "lockInEqualsMaturity": true,
+      "allocations": [
+        "<CAT1>=0.6000",
+        "<CAT2>=0.4000"
+      ]
+    },
+    "approval": {
+      "entityType": "investment",
+      "action": "activate",
+      "status": "approved",
+      "requestedAmount": "50000.00",
+      "directBySuperAdmin": false
+    },
+    "investorNotices": [
+      "investment.activated/email",
+      "investment.activated/in_app",
+      "investment.funding_shortfall/email",
+      "investment.funding_shortfall/in_app",
+      "investment.funds_received/email",
+      "investment.funds_received/in_app"
+    ],
+    "rfidAssigned": true,
+    "premium": false,
+    "balances": [
+      "category:<CAT1>:category_allocation=30000.00",
+      "category:<CAT2>:category_allocation=20000.00",
+      "investor:<INVESTOR>:locked_principal=50000.00",
+      "investor:<INVESTOR>:pending_deposit=0.00",
+      "investor:<INVESTOR>:principal=0.00"
+    ]
+  },
+  "short by 50, absorbed by the company": {
+    "scenario": "short by 50, absorbed by the company",
+    "ledger": [
+      {
+        "type": "bank_fee",
+        "sourceType": "investment",
+        "source": "<INV>",
+        "reference": "<REF>",
+        "key": "bank_fee:investment:<INV>",
+        "remarks": "Bank charges of $50.00 on investment <REF> took the deposit below the committed amount. The company covered the difference, so the investor's principal is unchanged.",
+        "postings": [
+          {
+            "owner": "platform",
+            "account": "bricketx_bank_fee_expense",
+            "direction": "debit",
+            "amount": "50.00"
+          },
+          {
+            "owner": "platform",
+            "account": "manual_adjustment",
+            "direction": "credit",
+            "amount": "50.00"
+          }
+        ]
+      },
+      {
+        "type": "deposit_received",
+        "sourceType": "investment",
+        "source": "<INV>",
+        "reference": "<REF>",
+        "key": "deposit_received:<INV>:<PAY1>",
+        "remarks": "Amount received (49950.00) differs from the committed/signed principal (50000.00) — the signed principal is left unchanged; the actual amount received is recorded separately. This 50.00 shortfall is within the $100.00 absorption limit and will be absorbed by the company at activation, which deploys the full committed principal.",
+        "postings": [
+          {
+            "owner": "investor:<INVESTOR>",
+            "account": "pending_deposit",
+            "direction": "debit",
+            "amount": "49950.00"
+          },
+          {
+            "owner": "investor:<INVESTOR>",
+            "account": "principal",
+            "direction": "credit",
+            "amount": "49950.00"
+          }
+        ]
+      },
+      {
+        "type": "investment_activation",
+        "sourceType": "investment",
+        "source": "<INV>",
+        "reference": "<REF>",
+        "key": "investment_activation:<INV>",
+        "remarks": "Deployed amount ($50000.00) includes a $50.00 shortfall covered by the company (committed $50000.00, received $49950.00) — see this investment's shortfall top-up and bank fee entries.",
+        "postings": [
+          {
+            "owner": "category:<CAT1>",
+            "account": "category_allocation",
+            "direction": "debit",
+            "amount": "30000.00"
+          },
+          {
+            "owner": "category:<CAT2>",
+            "account": "category_allocation",
+            "direction": "debit",
+            "amount": "20000.00"
+          },
+          {
+            "owner": "investor:<INVESTOR>",
+            "account": "locked_principal",
+            "direction": "credit",
+            "amount": "50000.00"
+          },
+          {
+            "owner": "investor:<INVESTOR>",
+            "account": "pending_deposit",
+            "direction": "credit",
+            "amount": "20000.00"
+          },
+          {
+            "owner": "investor:<INVESTOR>",
+            "account": "pending_deposit",
+            "direction": "credit",
+            "amount": "30000.00"
+          },
+          {
+            "owner": "investor:<INVESTOR>",
+            "account": "principal",
+            "direction": "debit",
+            "amount": "50000.00"
+          }
+        ]
+      },
+      {
+        "type": "shortfall_absorbed",
+        "sourceType": "investment",
+        "source": "<INV>",
+        "reference": "<REF>",
+        "key": "shortfall_absorbed:<INV>",
+        "remarks": "The company topped up a $50.00 funding shortfall for investment <REF> (committed $50000.00, received $49950.00) — within the $100.00 the company covers automatically. The investment still deploys the full committed principal. The cost to the company is recorded as a separate bank fee entry.",
+        "postings": [
+          {
+            "owner": "investor:<INVESTOR>",
+            "account": "pending_deposit",
+            "direction": "debit",
+            "amount": "50.00"
+          },
+          {
+            "owner": "investor:<INVESTOR>",
+            "account": "principal",
+            "direction": "credit",
+            "amount": "50.00"
+          }
+        ]
+      }
+    ],
+    "events": [
+      {
+        "type": "funds_received",
+        "from": "pending_funding",
+        "to": "funding_received",
+        "actorKind": "system",
+        "metadata": {
+          "amountReceived": "49950.00",
+          "committedPrincipal": "50000.00"
+        }
+      },
+      {
+        "type": "awaiting_approval",
+        "from": "funding_received",
+        "to": "pending_approval",
+        "actorKind": "system",
+        "metadata": {
+          "amountReceived": "49950.00",
+          "committedPrincipal": "50000.00"
+        }
+      },
+      {
+        "type": "activated",
+        "from": "pending_approval",
+        "to": "active",
+        "actorKind": "admin",
+        "metadata": {
+          "approvalRequestId": "<APPROVAL>",
+          "deployedPrincipal": "50000.00",
+          "investorRfidAssigned": "<RFID>"
+        }
+      }
+    ],
+    "investment": {
+      "status": "active",
+      "principal": "50000.00",
+      "amountReceived": "49950.00",
+      "tenureYearsFromStartToMaturity": 3,
+      "lockInEqualsMaturity": true,
+      "allocations": [
+        "<CAT1>=0.6000",
+        "<CAT2>=0.4000"
+      ]
+    },
+    "approval": {
+      "entityType": "investment",
+      "action": "activate",
+      "status": "approved",
+      "requestedAmount": "50000.00",
+      "directBySuperAdmin": false
+    },
+    "investorNotices": [
+      "investment.activated/email",
+      "investment.activated/in_app",
+      "investment.funds_received/email",
+      "investment.funds_received/in_app"
+    ],
+    "rfidAssigned": true,
+    "premium": false,
+    "balances": [
+      "category:<CAT1>:category_allocation=30000.00",
+      "category:<CAT2>:category_allocation=20000.00",
+      "investor:<INVESTOR>:locked_principal=50000.00",
+      "investor:<INVESTOR>:pending_deposit=0.00",
+      "investor:<INVESTOR>:principal=0.00"
+    ]
+  }
+}

@@ -1,0 +1,219 @@
+# Investment Portal staging: one EC2 host (t3.small, 2 GB + a 4 GB swap file) running the API, the background-job worker, the three portals,
+# Caddy (HTTPS) and Redis. The database (RDS PostgreSQL) and files (S3) are AWS services. Data kept here: Redis (redis-data: sessions,
+# codes, rate limits, queued jobs) and Caddy's certificates.
+#
+# Run from the backend repository's root, with the environment files written by deploy/fetch-ssm-env.sh (deploy/README.md):
+#   docker compose -f deploy/docker-compose.staging.yml --env-file /etc/bricketx/staging.env <command>
+# `--env-file` fills the ${...} below (hostnames, portal build arguments, image tags, the Redis password); each service's own `env_file`
+# is what it runs with. The portals are built from their own repositories, checked out beside this one (override with *_WEB_DIR).
+# Build one image at a time (deploy/README.md): building them together runs the host out of memory.
+#
+# Memory: each long-running service has a ceiling (mem_limit) and, for Node, a heap size below it. If the host still runs out, the
+# kernel kills a portal first (oom_score_adj), never Redis or the API before them.
+
+name: bricketx-staging
+
+x-api: &api
+  image: bricketx-api:${API_TAG:-latest}
+  env_file: [/etc/bricketx/staging.env]
+  environment: &api-environment
+    NODE_ENV: production
+    APP_ENV: staging
+    PORT: "4000"
+    TRUST_PROXY: "1"
+    # The RDS certificate authorities, so DATABASE_URL can use sslmode=verify-full (deploy/README.md).
+    NODE_EXTRA_CA_CERTS: /certs/rds-ca.pem
+    # Built here from the one secret in SSM (REDIS_PASSWORD, hex, so nothing to escape). Plain redis:// is accepted only for this: a
+    # staging server, the host exactly `redis`, a real password (config/startupChecks.ts); anything else needs rediss://.
+    REDIS_URL: redis://:${REDIS_PASSWORD:?set REDIS_PASSWORD}@redis:6379
+  volumes:
+    - /etc/bricketx/rds-ca.pem:/certs/rds-ca.pem:ro
+  networks: [default, redis]
+  depends_on:
+    redis:
+      condition: service_healthy
+  read_only: true
+  tmpfs: [/tmp]
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  restart: unless-stopped
+  logging: &logging
+    driver: json-file
+    options: { max-size: "20m", max-file: "5" }
+
+services:
+  api:
+    <<: *api
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    command: ["api"]
+    environment:
+      <<: *api-environment
+      # The jobs run in `worker`, never twice.
+      RUN_BACKGROUND_JOBS: "false"
+      NODE_OPTIONS: --max-old-space-size=256
+    mem_limit: 448m
+    oom_score_adj: -300
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+
+  worker:
+    <<: *api
+    command: ["worker"]
+    environment:
+      <<: *api-environment
+      # Reports and statement batches (PDFs, spreadsheets) are the largest moments.
+      NODE_OPTIONS: --max-old-space-size=400
+    mem_limit: 576m
+    oom_score_adj: -100
+
+  # One-off: `run --rm migrate` once per deploy, BEFORE the new api/worker start. Connects as the database OWNER; nothing else gets that URL.
+  migrate:
+    image: bricketx-api:${API_TAG:-latest}
+    command: ["migrate"]
+    env_file: [/etc/bricketx/staging-migrate.env]
+    environment:
+      NODE_EXTRA_CA_CERTS: /certs/rds-ca.pem
+    volumes:
+      - /etc/bricketx/rds-ca.pem:/certs/rds-ca.pem:ro
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    restart: "no"
+    profiles: [tools]
+    logging: *logging
+
+  # One-off: roles, SPVs and default commission tiers (idempotent). After the first migrate, and whenever prisma/seed.ts changes.
+  seed-reference:
+    <<: *api
+    command: ["seed-reference"]
+    restart: "no"
+    profiles: [tools]
+
+  # One-off: the staging demo set (idempotent). Its passwords live in their own file, which no long-running service reads.
+  seed-staging:
+    <<: *api
+    command: ["seed-staging"]
+    env_file: [/etc/bricketx/staging.env, /etc/bricketx/staging-seed.env]
+    restart: "no"
+    profiles: [tools]
+
+  # Sessions, one-time codes, rate limits and the job queues. No published port, and on a network only the api, the worker and the
+  # one-off commands join. noeviction: a full Redis refuses writes rather than dropping a session or code key. The password goes into a
+  # config file only `redis` can read, on a tmpfs, never on a command line; then redis-server replaces the shell (a clean SIGTERM stop).
+  redis:
+    image: redis:7.4-alpine
+    user: redis
+    command:
+      - sh
+      - -c
+      - >-
+        umask 077 && printf 'requirepass %s\n' "$$REDIS_PASSWORD" > /tmp/redis.conf
+        && exec redis-server /tmp/redis.conf --appendonly yes --appendfsync everysec --save ''
+        --maxmemory 160mb --maxmemory-policy noeviction
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?set REDIS_PASSWORD}
+    volumes:
+      - redis-data:/data
+    networks: [redis]
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    mem_limit: 256m
+    oom_score_adj: -500
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$$REDIS_PASSWORD\" redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 3s
+      start_period: 10s
+      retries: 5
+    restart: unless-stopped
+    logging: *logging
+
+  investor-web:
+    image: bricketx-investor-web:${INVESTOR_WEB_TAG:-latest}
+    build:
+      context: ${INVESTOR_WEB_DIR:-../../bricketx-portal-investor-web}
+      args:
+        NEXT_PUBLIC_API_URL: ${API_PUBLIC_URL:?set API_PUBLIC_URL}
+        STORAGE_ORIGINS: ${STORAGE_ORIGINS:?set STORAGE_ORIGINS}
+    environment:
+      PORT: "3000"
+      NODE_OPTIONS: --max-old-space-size=160
+    mem_limit: 256m
+    oom_score_adj: 500
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    logging: *logging
+
+  admin-web:
+    image: bricketx-admin-web:${ADMIN_WEB_TAG:-latest}
+    build:
+      context: ${ADMIN_WEB_DIR:-../../bricketx-portal-admin-web}
+      args:
+        NEXT_PUBLIC_API_URL: ${API_PUBLIC_URL:?set API_PUBLIC_URL}
+        STORAGE_ORIGINS: ${STORAGE_ORIGINS:?set STORAGE_ORIGINS}
+        NEXT_PUBLIC_INVESTOR_PORTAL_URL: ${PORTAL_URL:?set PORTAL_URL}
+    environment:
+      PORT: "3001"
+      NODE_OPTIONS: --max-old-space-size=192
+    mem_limit: 288m
+    oom_score_adj: 500
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    logging: *logging
+
+  agent-web:
+    image: bricketx-agent-web:${AGENT_WEB_TAG:-latest}
+    build:
+      context: ${AGENT_WEB_DIR:-../../bricketx-portal-agent-web}
+      args:
+        NEXT_PUBLIC_API_URL: ${API_PUBLIC_URL:?set API_PUBLIC_URL}
+        NEXT_PUBLIC_INVESTOR_PORTAL_URL: ${PORTAL_URL:?set PORTAL_URL}
+    environment:
+      PORT: "3002"
+      NODE_OPTIONS: --max-old-space-size=128
+    mem_limit: 192m
+    oom_score_adj: 500
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    logging: *logging
+
+  # The only service with published ports. Certificates (Let's Encrypt) are kept in the caddy-data volume.
+  caddy:
+    image: caddy:2.10-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL}
+      API_PUBLIC_URL: ${API_PUBLIC_URL}
+      PORTAL_URL: ${PORTAL_URL}
+      ADMIN_PORTAL_URL: ${ADMIN_PORTAL_URL:?set ADMIN_PORTAL_URL}
+      AGENT_PORTAL_URL: ${AGENT_PORTAL_URL:?set AGENT_PORTAL_URL}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on: [api, investor-web, admin-web, agent-web]
+    mem_limit: 96m
+    oom_score_adj: -300
+    restart: unless-stopped
+    logging: *logging
+
+networks:
+  # Redis's own network: no route out of the host, and no portal or Caddy on it.
+  redis:
+    internal: true
+
+volumes:
+  caddy-data:
+  caddy-config:
+  # Redis's append-only file. Losing it signs everyone out and drops queued jobs; never delete it casually.
+  redis-data:

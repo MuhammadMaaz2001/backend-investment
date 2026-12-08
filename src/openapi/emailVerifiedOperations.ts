@@ -1,0 +1,80 @@
+// The requests that answer 403 EMAIL_NOT_VERIFIED to an investor who has not confirmed their email address: those whose service resolves
+// the caller's own profile through investors/service.ts's resolveOwnInvestorProfile. openapi/document.ts adds the code to each one's 403;
+// tests/openapi/email-not-verified.test.ts holds the list to what the routes really answer. A new such route is added here.
+
+type Method = "get" | "post" | "put" | "patch" | "delete";
+export type EmailVerifiedOperation = readonly [path: string, method: Method];
+
+const ROUTES: Readonly<Record<Method, readonly string[]>> = {
+  get: [
+    "/dashboard/stats",
+    "/documents",
+    "/documents/{kind}/{id}/download",
+    "/esign/envelopes/{envelopeId}/download",
+    "/esign/envelopes/{envelopeId}/party-details",
+    "/esign/envelopes/{envelopeId}/preview",
+    "/esign/envelopes/{envelopeId}/terms",
+    "/investments",
+    "/investments/{id}",
+    "/investments/{id}/early-exit",
+    "/investments/{id}/funding-instructions",
+    "/investments/{id}/maturity",
+    "/investments/{id}/payment-instructions",
+    "/investments/{id}/spread",
+    "/investors/me/agreement-profile",
+    "/investors/me/bank-account",
+    "/investors/me/bank-account/requirements",
+    "/kyc/documents/{id}/download",
+    "/kyc/me",
+    "/kyc/me/document-requests",
+    "/portfolio",
+    "/portfolio/activity",
+    "/portfolio/transactions",
+    "/statements",
+    "/statements/{id}/download",
+    "/tickets",
+    "/tickets/summary",
+    "/tickets/{id}",
+    "/tickets/{id}/attachments/{attachmentId}/download",
+  ],
+  post: [
+    "/esign/envelopes/{envelopeId}/sign",
+    "/esign/envelopes/{envelopeId}/signature-uploads/presign",
+    "/esign/investments/{investmentId}/envelope",
+    "/investments",
+    "/investments/{id}/cancel",
+    "/investments/{id}/early-exit",
+    "/investments/{id}/early-exit/cancel",
+    "/investments/{id}/maturity/request",
+    "/investments/{id}/maturity/request/cancel",
+    "/investments/{id}/payment-sent",
+    "/investors/me/bank-account/changes",
+    "/investors/me/bank-account/changes/{changeId}/cancel",
+    "/investors/me/bank-account/changes/{changeId}/confirm",
+    "/investors/me/bank-account/changes/{changeId}/resend",
+    "/kyc/documents",
+    "/kyc/documents/presign",
+    "/kyc/me/restart",
+    "/kyc/me/submit",
+    "/maturity/requests/{id}/commit-reinvestment",
+    "/statements",
+    "/tickets",
+    "/tickets/attachments/presign",
+    "/tickets/{id}/close",
+    "/tickets/{id}/replies",
+  ],
+  put: ["/kyc/me/company", "/kyc/me/individual-details", "/kyc/me/source-of-funds"],
+  patch: [
+    "/esign/envelopes/{envelopeId}/party-details",
+    "/esign/envelopes/{envelopeId}/terms",
+    "/investments/{id}",
+    "/investors/me/agreement-profile",
+    "/kyc/me/basic-info",
+    "/kyc/me/investor-type",
+  ],
+  delete: ["/kyc/documents/{id}"],
+};
+
+export const EMAIL_VERIFIED_OPERATIONS: readonly EmailVerifiedOperation[] = (Object.keys(ROUTES) as Method[]).flatMap((method) =>
+  ROUTES[method].map((path) => [path, method] as const),
+);

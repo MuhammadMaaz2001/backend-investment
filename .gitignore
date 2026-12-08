@@ -1,0 +1,24 @@
+node_modules
+# Keep environment variables out of version control
+.env
+.env.test
+
+/src/generated/prisma
+# Compiled output of `npm run build`.
+dist
+
+# One-off scratch scripts/tokens/snapshots used during manual verification —
+# never meant to be committed (see CLAUDE.md's testing conventions).
+_tmp_*
+scripts/_tmp_*
+
+# The development email outbox (lib/devOutbox.ts): copies of sent emails, including one-time codes.
+.dev-outbox/
+
+# Output files of one-off scripts and manual webhook captures (scratch, never source).
+out-*.json
+
+# Development log files (lib/logFiles.ts): one JSON-lines file per day.
+logs/
+docs/
+env

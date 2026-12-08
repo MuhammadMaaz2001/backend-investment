@@ -1,0 +1,32 @@
+# Every site address is a full URL from the environment (deploy/docker-compose.staging.yml), the same values the API uses for CORS and
+# email links, so a hostname change (sslip.io now, your-domain.example later) is a change of environment only. Each must be ONE URL.
+# Caddy gets and renews a Let's Encrypt certificate for each and redirects http to https. No access log: query strings can carry tokens.
+{
+	email {$ACME_EMAIL}
+}
+
+(common) {
+	encode zstd gzip
+	header -Server
+}
+
+{$API_PUBLIC_URL} {
+	import common
+	# The API sees the client through one proxy (TRUST_PROXY=1).
+	reverse_proxy api:4000
+}
+
+{$PORTAL_URL} {
+	import common
+	reverse_proxy investor-web:3000
+}
+
+{$ADMIN_PORTAL_URL} {
+	import common
+	reverse_proxy admin-web:3001
+}
+
+{$AGENT_PORTAL_URL} {
+	import common
+	reverse_proxy agent-web:3002
+}

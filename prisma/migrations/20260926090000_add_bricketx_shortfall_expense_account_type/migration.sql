@@ -1,0 +1,14 @@
+-- Slice 3 — short deposits, follow-up. See CLAUDE.md's short-deposit entry.
+--
+-- A dedicated ledger account type for BricketX's absorbed funding-shortfall expense, replacing
+-- the earlier design's use of `manual_adjustment` for this (which netted to zero within each
+-- absorption, so its balance could never answer "how much has BricketX absorbed in total" — and
+-- would have carried two unrelated meanings once genuine manual corrections start using it in a
+-- later slice).
+--
+-- Written by hand, applied via `prisma migrate deploy` — same non-interactive-environment reason
+-- as every migration in this project's history. A new enum value can't be added and used inside
+-- the SAME transaction on Postgres 12+ — this migration only adds the value; nothing in this
+-- same statement references it, same precedent as the InvestmentStatus 'funding_shortfall'
+-- addition earlier in this same feature.
+ALTER TYPE "LedgerAccountType" ADD VALUE 'bricketx_shortfall_expense';

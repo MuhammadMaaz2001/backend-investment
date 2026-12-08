@@ -1,0 +1,15 @@
+-- Slice 3, 6.9 activation follow-up — see CLAUDE.md's activation entry. `investments.principal`
+-- is the committed, SIGNED figure and must never change after signing; a separate column is
+-- needed to record the actual amount received without touching it.
+--
+-- Written by hand (not `prisma migrate dev`'s default diff) — same non-interactive-environment
+-- reason as every other migration in this project's history.
+--
+-- Purely additive, nullable, no backfill: every dev-database investment that has already
+-- reached funding_received or later had its `principal` column overwritten in place by the
+-- since-fixed bug this migration follows up on — there is no separate "amount actually
+-- received" value to recover for those rows (the original committed figure they had before
+-- that overwrite is already gone), so `amount_received` is simply left NULL for them. Confirmed
+-- before writing this: 0 rows in the dev database are currently past funding_received, so this
+-- is a theoretical concern, not a real data-loss one.
+ALTER TABLE "investments" ADD COLUMN "amount_received" DECIMAL(18,2);

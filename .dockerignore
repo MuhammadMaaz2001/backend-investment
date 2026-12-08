@@ -1,0 +1,25 @@
+# Only what the image build reads (Dockerfile): package files, prisma/, src/, scripts/, the two tsconfigs, prisma.config.ts,
+# the agreement PDF the staging seed publishes, and the entrypoint. Never secrets, local output or another machine's build.
+**/node_modules
+dist
+src/generated
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+logs
+.dev-outbox
+docs
+out-*.json
+_tmp_*
+scripts/_tmp_*
+.claude
+.agents
+.windsurf
+coverage
+*.log
+tests
+!tests/fixtures/agreement-template.pdf
+deploy
+!deploy/docker-entrypoint.sh

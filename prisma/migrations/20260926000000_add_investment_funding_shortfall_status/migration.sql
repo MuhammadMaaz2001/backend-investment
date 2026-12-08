@@ -1,0 +1,11 @@
+-- Slice 3 — short deposits. See CLAUDE.md's short-deposit entry for the full design.
+--
+-- A shortfall over SHORT_DEPOSIT_ABSORB_LIMIT_USD blocks activation entirely, for an admin to
+-- resolve manually (request the difference, or refund) rather than proceeding automatically.
+-- `funding_shortfall` is that blocked state.
+--
+-- Written by hand, applied via `prisma migrate deploy` — same non-interactive-environment
+-- reason as every migration in this project's history. A new enum value can't be added and used
+-- inside the SAME transaction on Postgres 12+ — this migration only adds the value; nothing in
+-- this same statement references it, same precedent as the EsignRoleKey 'witness' addition.
+ALTER TYPE "InvestmentStatus" ADD VALUE 'funding_shortfall';

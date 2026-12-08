@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "2.2",
+  "description": "Investment Portal staging: deploy one service from its repository's main branch (deploy/deploy.sh, run as ubuntu). Only the four service names are accepted.",
+  "parameters": {
+    "service": {
+      "type": "String",
+      "description": "The service to deploy.",
+      "allowedValues": ["api", "investor-web", "admin-web", "agent-web"]
+    }
+  },
+  "mainSteps": [
+    {
+      "action": "aws:runShellScript",
+      "name": "deploy",
+      "precondition": { "StringEquals": ["platformType", "Linux"] },
+      "inputs": {
+        "timeoutSeconds": "7200",
+        "runCommand": [
+          "set -eu",
+          "cd /opt/bricketx/bricketx-portal-backend",
+          "exec sudo -u ubuntu -H bash /opt/bricketx/bricketx-portal-backend/deploy/deploy.sh '{{ service }}'"
+        ]
+      }
+    }
+  ]
+}

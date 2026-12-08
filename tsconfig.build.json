@@ -1,0 +1,13 @@
+{
+  // The deployable build (Dockerfile): the app plus the few scripts a server runs (reference data, the staging demo set, the super admin
+  // bootstrap and break-glass MFA reset, the read-only decryption check), compiled to plain JavaScript so the image needs no ts-node. Output mirrors the source tree: dist/src/index.js (API),
+  // dist/src/worker.js (background jobs), dist/prisma/seed.js, dist/scripts/*.js.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "./dist",
+    "sourceMap": true
+  },
+  "include": ["src/**/*.ts", "prisma/seed.ts", "scripts/seed-staging.ts", "scripts/bootstrap-super-admin.ts", "scripts/break-glass-reset-super-admin-mfa.ts", "scripts/staging-verify-decrypt.ts"],
+  "exclude": ["node_modules", "dist"]
+}
